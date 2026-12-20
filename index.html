@@ -37,16 +37,50 @@ button{cursor:pointer}
 .app h1{text-align:center;color:white;font-size:clamp(23px,5vw,34px);margin:8px 0}  
 hr{border:0;border-top:2px solid #444;margin:20px 0}  
 .section-title{font-size:18px;margin:18px 0 12px;font-weight:bold}  
-.pet-grid{
+.pet-cards{
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
   gap:18px;
   width:100%;
-}grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
-    gap:20px;
-  }grid-template-columns:repeat(3,minmax(0,1fr));
-  }gap:10px;
-  }
+}
+
+
+.pet-card{
+  min-width:0;
+  padding:12px;
+  background:#171717;
+  border:1px solid #444;
+  border-radius:14px;
+  text-align:center;
+  overflow:hidden;
+}
+
+.pet-picture{
+  width:100%;
+  height:245px;
+  padding:10px;
+  background:#090909;
+  border:1px solid #383838;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:12px;
+  overflow:hidden;
+}
+
+.pet-picture img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  display:block;
+}
+
+.pet-fallback{
+  font-size:65px;
+}
+
 
 .app button,.pet,.mut{border:2px solid #555;background:#202020;color:white;border-radius:11px;padding:11px;text-align:left;font-size:14px;font-weight:bold;min-width:0}  
 .app button.active,.pet.active,.mut.active{background:#454545;border-color:white}  
@@ -103,20 +137,19 @@ hr{border:0;border-top:2px solid #444;margin:20px 0}
 .pet-biomes button.active{background:white;color:black;border-color:white}  
 .pet-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}  
 .pet-card{background:#171717;border:1px solid #555;border-radius:13px;padding:10px;text-align:center;min-width:0}  
-.pet-picture{
-  width:100%;
-  height:145px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  padding:8px;
-}
+.pet-picture{height:125px;background:#090909;border-radius:10px;display:grid;place-items:center;margin-bottom:9px;overflow:hidden}  .pet-picture{
+    height:165px;
+    padding:5px;
+  }
 .pet-picture img{
   width:100%;
   height:100%;
-  object-fit:contain !important;
-  object-position:center;
+  object-fit:contain;
+  object-position:center center;
+  display:block;
+}.pet-picture{
+    height:250px;
+  }
 }
 .pet-fallback{
   font-size:65px;
@@ -140,25 +173,31 @@ hr{border:0;border-top:2px solid #444;margin:20px 0}
 .pet-income{font-size:13px;font-weight:bold;margin-top:8px}  
 .pet-count{color:#aaa;font-size:12px;margin:10px 0}  
 .pet-biomes button small{display:block;font-size:10px;margin-top:5px;opacity:.7}  
+/* TABLET */
+@media(min-width:600px) and (max-width:899px){
+  .pet-cards{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+  }
+}
+
+/* DESKTOP */
 @media(min-width:900px){
-  .pet-grid{@media(min-width:600px) and (max-width:899px){
-  .pet-grid{
-.app{padding:7px}  
-.app-box{padding:11px}  
-.app button,.pet,.mut{font-size:13px;padding:9px}  
-.big{font-size:26px}  
-.speed-option{font-size:11px!important}  
-.pet-picture{
-  width:100%;
-  height:210px;
-  padding:8px;
-  background:#080808;
-  border:1px solid #383838;
-  border-radius:12px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
+  .pet-cards{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:18px;
+  }
+
+  .pet-picture{
+    height:210px;
+  }
+
+  .pet-picture img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    object-position:center;
+  }
 }
 </style>  
 </head>  
@@ -342,7 +381,7 @@ const biomes=[
 ["😇 Angels & Demons",[["🕊️ Light Dove","Legendary",225000,null],["🐑 Winged Lamb","Mythic",1300000,null],["🦋 Sacred Moth","Cosmic",16000000,null],["🦚 Holy Peacock","Cosmic",25000000,null],["🪼 Pure Jellyfish","Secret",225000000,null],["🐎 Centaur","Secret",350000000,null],["🪽 Pegasus","Eternal",1300000000,null],["😇 ArchAngel","Divine",5000000000,null],["🔥 Flame Sprite","Legendary",225000,null],["🐂 Toro","Mythic",1250000,null],["🐕 Demon Hound","Cosmic",25000000,null],["👿 Imp","Cosmic",16000000,null],["🗿 Gargoyle","Secret",225000000,null],["🦷 RazorFang","Secret",350000000,null],["💀 Skeleton Horse","Eternal",1300000000,null],["🌋 World Burner","Divine",5000000000,null]]],  
 ["🧚 Enchanted Forest",[["🦎 Prism Gecko","Legendary",350000,null],["🪲 Petal Beetle","Mythic",1200000,null],["🐦 Enchanted Bluejay","Mythic",2500000,null],["🦌 Astral Jackalope","Cosmic",30000000,null],["🐼 Spirit Panda","Cosmic",90000000,null],["🦊 Starry Fox","Secret",750000000,null],["🦁 Celestial Sunlion","Eternal",2000000000,null],["🐋 Royal Skywhale","Divine",8000000000,null]]],  
 ["👽 Aliens",[["🐟 Bloomfin","Legendary",550000,null],["👾 Vexlet","Mythic",2000000,null],["🌿 Bloomspire","Mythic",4000000,null],["🧊 Glacigon","Cosmic",50000000,null],["🐲 Redmaw","Cosmic",140000000,null],["🦌 Aurora Stag","Secret",1200000000,null],["🐆 Viridian Prowler","Eternal",3000000000,null],["🦖 Obsidian Rex","Divine",12500000000,null],["🌌 Prismare","Divine",null,null],["🐉 Xenorath (Gabungan)","Divine",null,null]]],  
-["🌊 Tidal Surge",[["🪼 Jellynova","Unknown",null,null],["🐠 Flarefish","Unknown",null,null],["🌊 Tideler","Unknown",null,null],["🦈 Abyssjaw","Unknown",null,null]]],  
+["🌊 Tidal Surge",[["🪼 Jellynova","Unknown",null,null],["🐠 Flarefish","Unknown",null,null],["🌊 Tideler","Unknown",null,null],["🦈 Abyssjaw","Unknown",null,null]]],
 ["🧠 Brainrot Egg",[["🪵 Tung Tung Sahur","Rare",100,null],["🐬 Bananita Dolphinita","Epic",400,null],["🐋 Belula Beluga","Mythic",40000,null],["🦜 Mangolini Parrochini","Cosmic",800000,null],["🐊 Bomboclat Crocolat","Secret",20000000,null],["🍓 Strawberry Elephant","Eternal",110000000,null]]],  
 ["👾 Monster Egg",[["🦂 Scorpio","Legendary",10000,null],["🐸 Froggo","Mythic",50000,null],["🪱 Crawler","Cosmic",1500000,null],["🐊 Crocodon","Secret",30000000,null],["🐉 Krakenoid","Eternal",500000000,null],["🐲 Dreadscale","Divine",2000000000,null]]],  
 ["🤖 Mecha Egg",[["🤖 Mecha Scorpio","Secret",45000000,null],["🤖 Mecha Froggo","Secret",155000000,null],["🤖 Mecha Crawler","Secret",320000000,null],["🤖 Mecha Crocodon","Eternal",680000000,null],["🤖 Mecha Krakenoid","Eternal",1000000000,null],["🤖 Mecha Dreadscale","Divine",4000000000,null]]],  
@@ -832,6 +871,7 @@ const petImages={
 "Shattered Drake":"shattered-drake.png",  
 "Shattered Colossus":"shattered-colossus.png",  
 "Abyss Overlord":"abyss-overlord.png",
+
 // TUNDRA 🏔️
 "Flurry Hare":"flurry-hare.png",
 "Frostwing Owl":"frostwing-owl.png",
@@ -851,7 +891,7 @@ const petImages={
 "General Nutcracker":"general-nutcracker.png",
 
 // CANDYCANE FOREST 🍭
-"Gingerbread Bella":"gingerbread-bella.png",
+"Gingerbread Bella":"https://stealegg.com/assets/images/pets/gingerbread-bella.webp",
 "Sir Peppermint":"sir-peppermint.png",
 "Hollyhare":"hollyhare.png",
 "Chimney Spirit":"chimney-spirit.png",
@@ -963,6 +1003,7 @@ const petImages={
 "Hellhound":"hellhound.png",
 "Toxic Hedgehog":"toxic-hedgehog.png",
 "67":"67.png",
+
 // ENCHANTED FOREST 🧚
 "Prism Gecko":"prism-gecko.png",
 "Petal Beetle":"petal-beetle.png",
@@ -973,7 +1014,10 @@ const petImages={
 "Celestial Sunlion":"celestial-sunlion.png",
 "Royal Skywhale":"royal-skywhale.png",
 "Spirit World Guardian":"spirit-world-guardian.png",
-}; 
+}; [["⚡ Stormlands", ["Thunderwool", "Spark Pug", "Volt Giraffe", "Stormbreaker Rhino", "Thundercrab", "Thundercoil", "Stormclaw Wolf", "Tempest Bull"]], ["🌠 Cosmic", ["Royal Sphinx"]], ["👽 Aliens", ["Bloomfin", "Vexlet", "Bloomspire", "Glacigon", "Redmaw", "Aurora Stag", "Viridian Prowler", "Obsidian Rex"]], ["🌊 Tidal Surge", ["Jellynova", "Flarefish", "Tideler", "Abyssjaw", "Prismare"]], ["🏔️ Tundra", ["Flurry Hare", "Frostwing Owl", "Tundra Ox", "Glacier Walrus", "Glacier Elk", "Glacierhorn Rhino", "Frostbite", "The Abominable"]], ["🎄 Nutcracker Kingdom", ["Flurry Gnome", "Captain Wags", "Prince Squeak", "Frostwick Lantern", "Nutcracker Conductor", "General Nutcracker"]], ["🍭 Candycane Forest", ["Gingerbread Bella", "Sir Peppermint", "Hollyhare", "Chimney Spirit", "Canefang", "Frosthorn Beast"]], ["🎅 Christmas Village", ["Jinglebug", "Bowbox", "Chef Crumble", "Borealis Jellyfish", "Pinecrest Turtle", "Fractal Frost"]], ["🧚 Enchanted Forest", ["Spirit World Guardian"]]];
+
+const STEALEGG =
+"https://stealegg.com/assets/images/pets/";
 
 const PET_IMAGE_BASE =
 "https://steal-an-egg-roblox.wiki/images/pets/";
@@ -995,6 +1039,16 @@ const enchantedPets = [
   "Royal Skywhale",
   "Spirit World Guardian",
 
+     // STORMLANDS
+  "Thunderwool",
+  "Spark Pug",
+  "Volt Giraffe",
+  "Stormbreaker Rhino",
+  "Thundercrab",
+  "Thundercoil",
+  "Stormclaw Wolf",
+  "Tempest Bull",
+  
   // RIFT EGGS
   "Rift Eye","Void Angler","Voidmaw","Riftwing",
   "Shardling","Ventinal","Dreadclaw","Shattered Ram",
@@ -1002,15 +1056,15 @@ const enchantedPets = [
   "World Eater","Shattered Drake","Void Serpent",
   "Shattered Colossus",
 
-  // ALIENS
+    // ALIENS
   "Bloomfin","Vexlet","Bloomspire","Glacigon",
   "Redmaw","Aurora Stag","Viridian Prowler",
-  "Obsidian Rex",
+  "Obsidian Rex","Prismare",
 
   // TIDAL SURGE
   "Jellynova","Flarefish","Tideler","Abyssjaw",
-  "Prismare",
-
+ "Obsidian Rex","Prismare",
+ 
   // TUNDRA
   "Flurry Hare","Frostwing Owl","Tundra Ox",
   "Glacier Walrus","Glacier Elk","Glacierhorn Rhino",
@@ -1092,14 +1146,13 @@ function petImageURL(name){
 
   const filename = file.replace(/\.(png|webp|jpg|jpeg)$/i,"");
 
-  // PET Enchanted menggunakan format WEBP
   if(enchantedPets.includes(cleanName)){
     return ENCHANTED_IMAGE_BASE + filename + ".webp";
   }
 
-  // PET lainnya tetap menggunakan pet image
   return PET_IMAGE_BASE + file;
 }
+
 
 
 function getPetEmoji(name){
@@ -1132,7 +1185,6 @@ function selectPetBiomeDB(i){
 
 function createPetCard(p){
   const name = String(p[0]);
-  const cleanName = getPetName(name);
   const imageURL = petImageURL(name);
 
   const card = document.createElement("div");
@@ -1151,19 +1203,7 @@ function createPetCard(p){
     img.alt = name;
     img.loading = "lazy";
 
-    let triedBackup = false;
-
     img.onerror = function(){
-      if(!triedBackup){
-        triedBackup = true;
-        const oldFile = petImages[cleanName];
-
-        if(oldFile){
-          img.src = PET_IMAGE_BASE + oldFile;
-          return;
-        }
-      }
-
       img.remove();
       fallback.style.display = "block";
     };
